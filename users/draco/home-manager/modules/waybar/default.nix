@@ -17,6 +17,7 @@
           "clock"
           "pulseaudio"
           "pulseaudio#microphone"
+          "cava"
         ];
         "modules-right" = [
           "cpu"
@@ -80,6 +81,16 @@
           "on-click-right" = "pavucontrol";
           "on-scroll-up" = "pamixer --default-source -i 1";
           "on-scroll-down" = "pamixer --default-source -d 1";
+        };
+
+        "cava" = {
+          "hide_on_silence" = false;
+          "framerate" = 60;
+          "bars" = 10;
+          "format-icons" = [ "▁" "▂" "▃" "▄" "▅" "▆" "▇" "█" ];
+          "input_delay" = 1;
+          "sleep_timer" = 5;
+          "bar_delimiter" = 0;
         };
 
         "clock" = {

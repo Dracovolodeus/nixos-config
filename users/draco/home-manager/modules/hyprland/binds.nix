@@ -1,4 +1,4 @@
-{
+{ user, ... }: {
   wayland.windowManager.hyprland.settings = {
     bind = [
       "$mainMod, RETURN, exec, $terminal"
@@ -53,7 +53,7 @@
       "$mainMod, S, togglespecialworkspace, magic"
       "$mainMod SHIFT, S, movetoworkspace, special:magic"
 
-      "$altMod, w, exec, bash /nixos-config/users/\${USER}/bin/change_wallpaper.sh"
+      "$altMod, w, exec, bash /nixos-config/users/${user}/bin/change_wallpaper.sh"
       "$altMod, b, exec, pkill waybar || waybar"
       ", PRINT, exec, hyprshot -m region"
     ];

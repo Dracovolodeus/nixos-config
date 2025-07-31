@@ -6,7 +6,7 @@ config = {
   hide_tab_bar_if_only_one_tab = true,
   color_scheme = 'Catppuccin Mocha',
   font = wezterm.font({
-      family = "JetBrainsMono Nerd Font",
+      family = "JetBrainsMono Nerd Font Mono",
       weight = "Medium",
     }),
 
@@ -25,7 +25,7 @@ config = {
 
   window_frame = {
     font = wezterm.font({
-      family = "JetBrainsMono Nerd Font",
+      family = "JetBrainsMono Nerd Font Mono",
       weight = "Bold",
     }),
     font_size = 10.0,

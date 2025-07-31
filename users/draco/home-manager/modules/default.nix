@@ -7,7 +7,7 @@
     ./waybar
     ./fish
     ./gtk
-    ./nvim
+		#   ./nvim
     ./rofi
     ./fastfetch
     ./env

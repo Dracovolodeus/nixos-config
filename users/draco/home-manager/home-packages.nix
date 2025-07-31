@@ -2,22 +2,23 @@
   nixpkgs.config.allowUnfree = true;
 
   home.packages = with pkgs; [
+
     # Desktop apps
     firefox
     wezterm
     xfce.thunar
     xfce.xfconf
+    libsForQt5.kdeconnect-kde
     onlyoffice-desktopeditors
     telegram-desktop
     cassette
     gimp3-with-plugins
-    krita
-    zoom-us
+    neohtop
     nwg-look
     obsidian
+    blueman
     imv
     mpv
-    blueman
 
     # Coding stuff
     openssl
@@ -27,6 +28,8 @@
     nodejs_24
     uv
 
+    lua
+
     rustc
     cargo
 
@@ -34,12 +37,10 @@
     glib
 
     # CLI utils
-    pandoc
     wf-recorder
     bat
     git
     tree
-    neohtop
     fastfetch
     zip
     unzip
@@ -48,7 +49,18 @@
     inxi
     bluez
     bluez-tools
-    qemu
+    brightnessctl
+    # qemu
+
+    qemu_kvm
+    virt-manager
+    virt-viewer
+    spice-vdagent
+    OVMF
+    swtpm
+
+    jq
+    socat
 
     # WM and stuff
     hyprland
@@ -56,6 +68,7 @@
     hyprlock
     hypridle
     waybar
+    eww
     swww
     dunst
     rofi

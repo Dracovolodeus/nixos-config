@@ -82,7 +82,8 @@ window#waybar {
 
 #pulseaudio,
 #clock,
-#language {
+#language,
+#cava{
   background-color: @surface0;
   margin: 3px 0px;
 }
@@ -93,7 +94,6 @@ window#waybar {
 
 #pulseaudio.microphone {
   color: @lavender;
-  border-radius: 0px 0.5rem 0.5rem 0px;
 }
 
 #pulseaudio.muted {
@@ -107,6 +107,12 @@ window#waybar {
 #language {
   color: @lavender;
   border-radius: 0.5rem 0px 0px 0.5rem;
+}
+
+#cava{
+  color: @lavender;
+  background-color: @surface0;
+  border-radius: 0px 0.5rem 0.5rem 0px;
 }
 
 #cpu,
