@@ -1,14 +1,12 @@
---- a/server.go
-+++ b/server.go
-@@ -24,6 +24,7 @@ import (
- 	"github.com/sagernet/sing-box/experimental/clashapi"
- 	"github.com/sagernet/sing/common"
- 	E "github.com/sagernet/sing/common/exceptions"
+--- a/internal/rpc/system.go
++++ b/internal/rpc/system.go
+@@ -6,4 +6,5 @@ import (
+ 	"runtime"
+ 
+ 	"ThroneCore/gen"
 +	"golang.org/x/sys/unix"
- 	"github.com/sagernet/sing/service"
- 	"github.com/xtls/xray-core/core"
  )
-@@ -618,6 +619,27 @@ func (s *server) IsPrivileged(ctx context.Context, _ *gen.EmptyReq) (*gen.IsPri
+@@ -15,5 +16,26 @@ func (s *server) IsPrivileged(ctx context.Context, _ *gen.EmptyReq) (*gen.IsPrivilegedResponse, error) {
  		}, nil
  	}
  

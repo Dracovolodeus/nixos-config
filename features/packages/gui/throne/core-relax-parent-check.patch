@@ -1,6 +1,6 @@
---- a/parentcheck/parentcheck.go
-+++ b/parentcheck/parentcheck.go
-@@ -34,7 +34,7 @@ func CheckParentProcess() {
+--- a/internal/parentcheck/parentcheck.go
++++ b/internal/parentcheck/parentcheck.go
+@@ -32,6 +32,6 @@ func CheckParentProcess() {
  		return
  	}
  

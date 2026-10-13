@@ -26,13 +26,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "throne";
-  version = "1.2.4";
+  version = "1.3.1";
 
   src = fetchFromGitHub {
     owner = "throneproj";
     repo = "Throne";
     tag = finalAttrs.version;
-    hash = "sha256-fDaU3xjrpjeW8MePBaj5aNGJ2GrNQ3/M3LhtBoU+I/A=";
+    hash = "sha256-cUtypkM0W6TbhR6es0L7tr+OdhklVNoZQ0MaLhbfxjc=";
   };
 
   strictDeps = true;
@@ -101,7 +101,7 @@ stdenv.mkDerivation (finalAttrs: {
   passthru.core = buildGoModule {
     pname = "throne-core";
     inherit (finalAttrs) version src;
-    sourceRoot = "${finalAttrs.src.name}/core/server";
+    sourceRoot = "${finalAttrs.src.name}/core";
 
     patches = [
       # Also check CAP_NET_ADMIN so the core works with NixOS capabilities.
@@ -111,7 +111,7 @@ stdenv.mkDerivation (finalAttrs: {
     ];
 
     proxyVendor = true;
-    vendorHash = "sha256-mWxc/RWRLwwvY5SJJ8TVz+d5rtTcQ0LpTmCUvqOXZe8=";
+    vendorHash = "sha256-AsSiipI8lb156vnJgmh086WqC9Az3WuU8U7eAq+4nZk=";
 
     nativeBuildInputs = [
       protobuf
@@ -146,8 +146,10 @@ stdenv.mkDerivation (finalAttrs: {
       "with_utls"
       "with_dhcp"
       "with_tailscale"
+      "with_openvpn"
+      "with_openconnect"
       "badlinkname"
-      "tfogo_checklinkname"
+      "tfogo_checklinkname0"
       "with_naive_outbound"
       "with_purego" # Prebuilt .a files inside cronet-go are impractical to fix.
     ];
