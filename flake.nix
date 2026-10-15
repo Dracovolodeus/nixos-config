@@ -102,7 +102,7 @@
             system = prev.stdenv.hostPlatform.system;
             # Share package policy, not version-specific nixpkgs defaults.
             config = {
-              inherit (prev.config) allowUnfree allowBroken;
+              inherit (prev.config) allowUnfree allowBroken cudaSupport;
             };
           };
         };

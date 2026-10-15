@@ -14,7 +14,10 @@
 
   internal.themePath = hmModules.themes.catppuccin.mocha;
 
-  nixpkgs.config.allowUnfree = true;
+  nixpkgs.config = {
+    allowUnfree = true;
+    cudaSupport = true;
+  };
 
   programs.lutrisSandbox.enable = true;
 
@@ -49,6 +52,7 @@
     hmModules.programs.gui.anki.default
     hmModules.programs.gui.browsers.firefox.default
     hmModules.programs.gui.browsers.chromium.default
+    hmModules.programs.gui.comfyui.default
     hmModules.programs.gui.gimp.default
     hmModules.programs.gui.keepassxc.default
     hmModules.programs.gui.neohtop.default
