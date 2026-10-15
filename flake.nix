@@ -81,15 +81,26 @@
       hostsModules = modules.hosts;
       hmModules = modules.home-manager;
 
-      flakePackagesOverlay = final: prev:
+      flakePackagesOverlay =
+        final: prev:
         assert !(prev ? flake);
         {
           flake = haumea.lib.load {
             src = ./features/packages;
             loader = haumea.lib.loaders.callPackage;
             inputs =
-              builtins.removeAttrs final [ "self" "super" "root" ]
-              // { inherit inputs; };
+              builtins.removeAttrs final [
+                "self"
+                "super"
+                "root"
+              ]
+              // {
+                inherit inputs;
+              };
+          };
+          unstable = import inputs.nixpkgs-unstable {
+            system = prev.stdenv.hostPlatform.system;
+            config = prev.config;
           };
         };
 
