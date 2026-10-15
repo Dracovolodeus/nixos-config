@@ -7,14 +7,14 @@
       type = "github";
       owner = "nixos";
       repo = "nixpkgs";
-      ref = "nixos-26.05";
+      ref = "nixos-unstable";
     };
 
-    nixpkgs-unstable = {
+    nixpkgs-stable-26-05 = {
       type = "github";
       owner = "nixos";
       repo = "nixpkgs";
-      ref = "nixos-unstable";
+      ref = "nixos-26.05";
     };
 
     home-manager = {
@@ -22,7 +22,7 @@
       type = "github";
       owner = "nix-community";
       repo = "home-manager";
-      ref = "release-26.05";
+      ref = "master";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -98,9 +98,12 @@
                 inherit inputs;
               };
           };
-          unstable = import inputs.nixpkgs-unstable {
+          stable-26-05 = import inputs.nixpkgs-stable-26-05 {
             system = prev.stdenv.hostPlatform.system;
-            config = prev.config;
+            # Share package policy, not version-specific nixpkgs defaults.
+            config = {
+              inherit (prev.config) allowUnfree allowBroken;
+            };
           };
         };
 
