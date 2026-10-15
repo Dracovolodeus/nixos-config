@@ -1,3 +1,1 @@
-{ pkgs, ... }: {
-  home.packages = with pkgs; [ lsd ];
-}
+{ pkgs, ... }: { home.packages = with pkgs; [ lsd ]; }

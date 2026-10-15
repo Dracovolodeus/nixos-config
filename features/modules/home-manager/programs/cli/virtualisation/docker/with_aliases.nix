@@ -1,6 +1,8 @@
-{ pkgs, lib, ... }: let
+{ pkgs, lib, ... }:
+let
   dockerExe = lib.getExe pkgs.docker;
-in {
+in
+{
   imports = [ ./default.nix ];
   home.shellAliases = {
     d = "${dockerExe}";
@@ -12,8 +14,8 @@ in {
     dp = "${dockerExe} ps";
     dpa = "${dockerExe} ps -a";
     dc = "${dockerExe} compose";
-    dcu ="${dockerExe} compose up"; 
-    dcub ="${dockerExe} compose up --build"; 
+    dcu = "${dockerExe} compose up";
+    dcub = "${dockerExe} compose up --build";
     dcd = "${dockerExe} compose down";
   };
 

@@ -1,6 +1,8 @@
-{ pkgs, lib, ... }: let
+{ pkgs, lib, ... }:
+let
   fastfetchExe = lib.getExe pkgs.fastfetch;
-in {
+in
+{
   imports = [ ./default.nix ];
   home.shellAliases.ff = fastfetchExe;
 }

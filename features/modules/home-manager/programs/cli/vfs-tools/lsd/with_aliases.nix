@@ -1,6 +1,8 @@
-{ pkgs, lib, ... }: let
+{ pkgs, lib, ... }:
+let
   lsdExe = lib.getExe pkgs.lsd;
-in {
+in
+{
   imports = [ ./default.nix ];
   home.shellAliases.l = lsdExe;
 }

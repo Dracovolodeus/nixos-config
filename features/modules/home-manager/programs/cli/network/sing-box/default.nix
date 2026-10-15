@@ -1,3 +1,1 @@
-{ pkgs, ... }: {
-  home.packages = with pkgs; [ sing-box ];
-}
+{ pkgs, ... }: { home.packages = with pkgs; [ sing-box ]; }

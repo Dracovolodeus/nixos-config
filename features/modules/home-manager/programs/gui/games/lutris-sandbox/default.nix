@@ -1,4 +1,9 @@
-{ config, lib, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 let
   cfg = config.programs.lutrisSandbox;
   unwrapped = pkgs.flake.gui."lutris-sandbox".default;

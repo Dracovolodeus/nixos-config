@@ -1,3 +1,1 @@
-{ pkgs, ... }: {
-  home.packages = [ pkgs.flake.cli.network.nsproxy.default ];
-}
+{ pkgs, ... }: { home.packages = [ pkgs.flake.cli.network.nsproxy.default ]; }
