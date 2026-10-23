@@ -160,6 +160,9 @@ in
         enabled = true
         timeout = 2700
 
+    [lockscreen]
+    transition = []
+
     [lockscreen_widgets]
     enabled = false
     schema_version = 2
