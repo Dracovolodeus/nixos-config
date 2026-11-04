@@ -16,5 +16,7 @@ in
     gps = "${gitExe} push";
     gpl = "${gitExe} pull";
     glo = "${gitExe} log --oneline";
+    gd = "${gitExe} diff";
+    gdh = "${gitExe} diff HEAD --";
   };
 }
