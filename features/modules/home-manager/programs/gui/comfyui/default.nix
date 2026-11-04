@@ -1,1 +1,10 @@
-{ pkgs, ... }: { home.packages = [ pkgs.comfyui ]; }
+{ pkgs, ... }: {
+  home.packages = [
+    (pkgs.comfyui.override {
+      extraPackages = ps: [
+        ps.gguf
+        ps.protobuf
+      ];
+    })
+  ];
+}
