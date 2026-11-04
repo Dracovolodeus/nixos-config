@@ -20,6 +20,17 @@ in
       set -U fish_greeting
     '';
 
+    functions = {
+      clear = ''
+        command clear $argv
+        and printf '\e[3J'
+      '';
+
+      fish_user_key_bindings = ''
+        bind ctrl-l 'clear; commandline -f repaint'
+      '';
+    };
+
     shellAliases = {
       # Basic
       c = "clear";
