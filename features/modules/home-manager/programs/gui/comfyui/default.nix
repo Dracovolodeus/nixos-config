@@ -4,6 +4,7 @@
       extraPackages = ps: [
         ps.gguf
         ps.protobuf
+        ps.comfyui-manager
       ];
     })
   ];
