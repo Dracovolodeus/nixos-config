@@ -63,6 +63,7 @@
     hmModules.programs.gui.file-managers.thunar.default
     hmModules.programs.gui.obs-studio.default
     hmModules.programs.gui.fonts.default
+    hmModules.programs.gui.opencode-desktop.default
 
     # --- Messengers --- #
     hmModules.programs.gui.messengers.telegram.default
