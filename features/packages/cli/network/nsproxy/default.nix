@@ -9,13 +9,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "nsproxy";
-  version = "1.1.0";
+  version = "1.1.1";
 
   src = fetchFromGitHub {
     owner = "nlzy";
     repo = "nsproxy";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-Z/xJX2i2jPRo4hPnck2/Bu7ripRASSMt1FAwtSFRErY=";
+    hash = "sha256-iKcdyI+uPC4UovK8o27znW9W5bmhuhisBXfzYAVqtDw=";
   };
 
   strictDeps = true;
