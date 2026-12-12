@@ -1,11 +1,12 @@
 {
   pkgs,
   lib,
+  inputs,
   user,
   ...
 }:
 let
-  homeManagerExe = lib.getExe pkgs.home-manager;
+  homeManagerExe = lib.getExe inputs.home-manager.packages.${pkgs.stdenv.hostPlatform.system}.default;
   gitExe = lib.getExe pkgs.git;
 in
 {
