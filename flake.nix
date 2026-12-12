@@ -31,6 +31,7 @@
       type = "github";
       owner = "freesmteam";
       repo = "freesmlauncher";
+      inputs.nixpkgs.follows = "nixpkgs";
     };
 
     niri-float-sticky = {
