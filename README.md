@@ -30,21 +30,21 @@
 - **👻 A very lightweight system that consumes less than 600mb of memory.**
 
 <!-- HOTKEYS -->
-## 🔥🔑 HotKeys
+## 🔥🔑 Hotkeys
 
 - **Open the terminal** - `Super + Enter`
 - **Open the browser** - `Super + Shift + F`
 - **Open the file manager** - `Super + Shift + T`
-- **Set a random wallpaper** - `Super + Alt + w`
-- **Select wallpaper** - `Super + Ctrl + w`
-- **Switch the layout** - `Shift + Alt`
+- **Set a random wallpaper** - `Super + Alt + W`
+- **Select a wallpaper** - `Super + Ctrl + W`
+- **Switch the keyboard layout** - `Shift + Alt`
 - **Open the application menu** - `Super + R`
 - **Take a screenshot** - `Print`
-- **Switch to another workspace** - `Super + 1/0`
-- **Move the window to another workspace** - `Super + Shift + 1/0`
-- **Switch the window to floating mode** - `Super + E`
+- **Switch to another workspace** - `Super + 1…0`
+- **Move the column to another workspace** - `Super + Shift + 1…0`
+- **Toggle floating mode** - `Super + Shift + E`
 
-The other hotkeys are In `features/modules/home-manager/programs/wayland-compositors/niri/default.nix`.
+See the [Niri configuration](features/modules/home-manager/programs/wayland-compositors/niri/default.nix) for the other hotkeys.
 
 ## 💻 Installation
 1. **Install NixOS**: If you haven't already installed NixOS, follow the [NixOS Installation Guide](https://nixos.org/manual/nixos/stable/#sec-installation) for detailed instructions.
