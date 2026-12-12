@@ -3,24 +3,17 @@
   programs.nix-ld.libraries = with pkgs; [
     libpciaccess
     glibc
-    libgcc.lib
     krb5
     wayland
     brotli
     dbus.lib
     glib
-    zlib
     libpulseaudio
-    bzip2
-    xz
-    gcc.cc.lib
-    openssl
     libssh2
     libffi
     gmp
     libGL
     freetype
-    zstd
     mpfr
     libmpc
     postgresql
@@ -29,7 +22,6 @@
     libyaml
     expat
     libxcrypt
-    stdenv.cc.cc.lib
     nspr
     nss
     cups
@@ -50,7 +42,6 @@
     pango
     harfbuzz
 
-    at-spi2-atk
     alsa-lib
     SDL2
     SDL2_mixer
