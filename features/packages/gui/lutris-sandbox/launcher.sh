@@ -42,7 +42,9 @@ require_socket_name() {
   [[ -n "$name" && "$name" != */* && "$name" != *$'\n'* ]] || die "$label must be a socket name"
 }
 
-initialize_paths() {
+resolve_paths() {
+  local requested_path="$1"
+
   [[ -n "${LUTRIS_SANDBOX_LIBRARY_ROOT:-}" ]] || die "LUTRIS_SANDBOX_LIBRARY_ROOT is not configured"
   [[ -n "${LUTRIS_SANDBOX_STATE_ROOT:-}" ]] || die "LUTRIS_SANDBOX_STATE_ROOT is not configured"
 
@@ -50,14 +52,16 @@ initialize_paths() {
 
   [[ "$LUTRIS_SANDBOX_STATE_ROOT" == /* ]] || die "state root must be an absolute path"
   [[ ! -L "$LUTRIS_SANDBOX_STATE_ROOT" ]] || die "state root must not be a symlink"
-  mkdir -p -- "$LUTRIS_SANDBOX_STATE_ROOT"
-  state_root="$(canonical_dir "$LUTRIS_SANDBOX_STATE_ROOT" "state root")"
-  [[ "$(stat -c %u -- "$state_root")" == "$(id -u)" ]] || die "state root must be owned by the current user"
-  chmod 700 "$state_root"
+  state_root="$(realpath -m -- "$LUTRIS_SANDBOX_STATE_ROOT")"
 
   if is_within "$state_root" "$library_root"; then
     die "state root must not be inside the game library"
   fi
+
+  resolve_game_root "$requested_path"
+  game_hash="$(printf '%s' "$game_root" | sha256sum | cut -d ' ' -f 1)"
+  game_state="$state_root/$game_hash"
+  [[ ! -L "$game_state" ]] || die "game state must not be a symlink"
 }
 
 resolve_game_root() {
@@ -82,8 +86,10 @@ resolve_game_root() {
 prepare_game_state() {
   local recorded_root
 
-  game_hash="$(printf '%s' "$game_root" | sha256sum | cut -d ' ' -f 1)"
-  game_state="$state_root/$game_hash"
+  mkdir -p -- "$state_root"
+  [[ "$(stat -c %u -- "$state_root")" == "$(id -u)" ]] || die "state root must be owned by the current user"
+  chmod 700 "$state_root"
+
   game_identity="$game_state/identity"
   game_upper="$game_state/game.upper"
   game_work="$game_state/game.work"
@@ -91,7 +97,6 @@ prepare_game_state() {
   game_lock="$game_state/lock"
   game_quarantine="$game_state/quarantined"
 
-  [[ ! -L "$game_state" ]] || die "game state must not be a symlink"
   mkdir -p -- "$game_state" "$game_quarantine"
   chmod 700 "$game_state" "$game_quarantine"
 
@@ -294,10 +299,9 @@ run_sandbox() {
   [[ -n "${HOME:-}" && "$HOME" == /* ]] || die "HOME must be an absolute path"
   [[ -n "${XDG_RUNTIME_DIR:-}" ]] || die "XDG_RUNTIME_DIR is required"
 
-  initialize_paths
+  resolve_paths "$WINEPREFIX"
   host_home="$(canonical_dir "$HOME" "HOME")"
   host_runtime_dir="$(canonical_dir "$XDG_RUNTIME_DIR" "XDG_RUNTIME_DIR")"
-  resolve_game_root "$WINEPREFIX"
   prepare_game_state
   acquire_game_lock
   validate_proton_path
@@ -401,10 +405,7 @@ run_sandbox() {
 status_game() {
   local requested_path="$1"
 
-  initialize_paths
-  resolve_game_root "$requested_path"
-  game_hash="$(printf '%s' "$game_root" | sha256sum | cut -d ' ' -f 1)"
-  game_state="$state_root/$game_hash"
+  resolve_paths "$requested_path"
 
   printf 'game root: %s\n' "$game_root"
   printf 'state: %s\n' "$game_state"
@@ -419,8 +420,7 @@ reset_game() {
   local requested_path="$1"
   local quarantine
 
-  initialize_paths
-  resolve_game_root "$requested_path"
+  resolve_paths "$requested_path"
   prepare_game_state
   acquire_game_lock
 
