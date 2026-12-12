@@ -51,22 +51,22 @@
       ...
     }@inputs:
     let
-      hosts = [
-        {
-          # Asus Tuf A15
-          hostName = "tuf";
+      inherit (nixpkgs) lib;
+
+      hosts = {
+        # Asus Tuf A15
+        tuf = {
           stateVersion = "25.11";
           system = "x86_64-linux";
-        }
-      ];
+        };
+      };
 
-      users = [
-        {
-          userName = "draco";
+      users = {
+        draco = {
           homeStateVersion = "25.11";
           system = "x86_64-linux";
-        }
-      ];
+        };
+      };
 
       modules = haumea.lib.load {
         src = ./features/modules;
@@ -98,41 +98,34 @@
 
     in
     {
-      nixosConfigurations = builtins.listToAttrs (
-        map (host: {
-          name = host.hostName;
-          value = nixpkgs.lib.nixosSystem {
-            system = host.system;
-            modules = [
-              { nixpkgs.overlays = [ flakePackagesOverlay ]; }
-              ./features/hosts/${host.hostName}/configuration.nix
-            ];
-            specialArgs = {
-              inherit inputs hostsModules;
-              stateVersion = host.stateVersion;
-              hostName = host.hostName;
-            };
+      nixosConfigurations = lib.mapAttrs (
+        hostName: host:
+        lib.nixosSystem {
+          inherit (host) system;
+          modules = [
+            { nixpkgs.overlays = [ flakePackagesOverlay ]; }
+            ./features/hosts/${hostName}/configuration.nix
+          ];
+          specialArgs = {
+            inherit inputs hostsModules hostName;
+            inherit (host) stateVersion;
           };
-        }) hosts
-      );
+        }
+      ) hosts;
 
-      homeConfigurations = builtins.listToAttrs (
-        map (user: {
-          name = user.userName;
-          value = home-manager.lib.homeManagerConfiguration {
-            pkgs = mkHomePkgs user.system;
-            modules = [
-              ./features/users/${user.userName}/home-manager/home.nix
-              ./features/modules/home-manager/themes
-            ];
-            extraSpecialArgs = {
-              inherit inputs hmModules;
-              user = user.userName;
-              homeStateVersion = user.homeStateVersion;
-            };
+      homeConfigurations = lib.mapAttrs (
+        user: profile:
+        home-manager.lib.homeManagerConfiguration {
+          pkgs = mkHomePkgs profile.system;
+          modules = [
+            ./features/users/${user}/home-manager/home.nix
+            ./features/modules/home-manager/themes
+          ];
+          extraSpecialArgs = {
+            inherit inputs hmModules user;
+            inherit (profile) homeStateVersion;
           };
-        }) users
-      );
-
+        }
+      ) users;
     };
 }
