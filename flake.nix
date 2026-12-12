@@ -10,13 +10,6 @@
       ref = "nixos-unstable";
     };
 
-    nixpkgs-stable-26-05 = {
-      type = "github";
-      owner = "nixos";
-      repo = "nixpkgs";
-      ref = "nixos-26.05";
-    };
-
     home-manager = {
       flake = true;
       type = "github";
@@ -97,13 +90,6 @@
               // {
                 inherit inputs;
               };
-          };
-          stable-26-05 = import inputs.nixpkgs-stable-26-05 {
-            system = prev.stdenv.hostPlatform.system;
-            # Share package policy, not version-specific nixpkgs defaults.
-            config = {
-              inherit (prev.config) allowUnfree allowBroken cudaSupport;
-            };
           };
         };
 
