@@ -53,19 +53,19 @@ git clone https://github.com/Dracovolodeus/nixos-config.git /nixos-config
 cd /nixos-config
 ```
 
-3. **Copy your hardware-configuration.nix file there:**
-```bash
-cp /etc/nixos/hardware-configuration.nix /nixos-config/
-```
-
-4. **Copy one of the hosts configuration to set up your own:**
+3. **Copy the host configuration for your machine** (replace `my-host` with your hostname):
 ```bash
 cd /nixos-config/features/hosts
-cp -r tuf <your_hostname>
-cd <your_hostname>
+cp -r tuf my-host
+cd my-host
 ```
 
-5. **Edit configuration.nix or modules if necessary:**
+4. **Replace the host's hardware configuration with your own:**
+```bash
+cp /etc/nixos/hardware-configuration.nix hardware.nix
+```
+
+5. **Adapt `configuration.nix` and the host modules to your hardware:**
 ```bash
 nano configuration.nix
 ```
@@ -127,7 +127,7 @@ cd $USER
 ```bash
   cd /nixos-config
   git add -A
-  sudo nixos-rebuild switch --flake ./#<hostname>
+  sudo nixos-rebuild switch --flake ./#my-host
   home-manager switch --flake ./#<username>
 ```
 
