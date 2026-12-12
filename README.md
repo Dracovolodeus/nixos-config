@@ -1,18 +1,18 @@
 <h1 align="center">❄️ My NixOS Configuration</h1>
 
 <p align="center">
-  </br>
+  <br>
   <img src="https://img.shields.io/github/languages/count/Dracovolodeus/nixos-config?style=for-the-badge&labelColor=313244&color=b4befe">
   <img src="https://img.shields.io/github/repo-size/Dracovolodeus/nixos-config?style=for-the-badge&labelColor=313244&color=b4befe">
   <img src="https://img.shields.io/github/last-commit/Dracovolodeus/nixos-config?style=for-the-badge&labelColor=313244&color=b4befe">
-  </br>
+  <br>
 </p>
 
 ## 📚 About
 
 <img src=".github/assets/1.png" alt="Screenshot" align="right" width="500px">
 
-</br>
+<br>
 
  - OS: [**`NixOS`**](https://nixos.org/)
  - WM: [**`Niri`**](https://github.com/YaLTeR/niri)
@@ -20,12 +20,12 @@
  - Terminal: [**`Kitty`**](https://github.com/kovidgoyal/kitty)
  - Shell: [**`Fish`**](https://github.com/fish-shell/fish-shell)
 
-</br>
+<br>
 
 <!-- Features -->
 ## 💫 Features
 - **🏡 Home Manager Integration: lots of stuff configured.**
-- **🎨 Catppuccin Mocha Theme: A warm blend of rich dark and soft pastels.**
+- **🎨 Catppuccin Mocha Theme: A warm blend of rich dark tones and soft pastels.**
 - **🔳 All hotkeys are honed for maximum productivity.**
 
 <!-- HOTKEYS -->
@@ -84,14 +84,14 @@ cd "$USER"
   ```
 
 * ```bash
-  # For wallpapers
+  # Wallpapers
   cd wallpapers
-  
-  # Add wallpaper
-  cp <path_to_wallpaper> ./
-  
-  # Remove wallpaper
-  rm <wallpaper>
+
+  # Add a wallpaper
+  cp /path/to/wallpaper.png ./
+
+  # Remove a wallpaper
+  rm "<wallpaper>"
   ```
 8. **Edit the `flake.nix` file:**
 ```diff
@@ -131,4 +131,4 @@ cd "$USER"
 ```
 
 ## 📘 Note
-The screen resolution I use is 1920x1080, which means if you use a different one some things might be in the wrong position. Feel free to fork this repository and make your own edits!
+I use a 1920×1080 display. Some widgets may be misplaced at other resolutions. Feel free to fork this repository and make your own edits!
