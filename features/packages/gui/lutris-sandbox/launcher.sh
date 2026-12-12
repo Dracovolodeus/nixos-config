@@ -350,22 +350,7 @@ run_sandbox() {
     --overlay-src "$umu_data"
     --tmp-overlay "$host_home/.local/share/umu"
 
-    --setenv HOME "$host_home"
-    --setenv WINEPREFIX "$wine_prefix"
-    --setenv XDG_CONFIG_HOME "$host_home/.config"
-    --setenv XDG_DATA_HOME "$host_home/.local/share"
-    --setenv XDG_CACHE_HOME "$host_home/.cache"
-    --setenv XDG_STATE_HOME "$host_home/.local/state"
-    --setenv XDG_RUNTIME_DIR "$sandbox_runtime_dir"
-    --setenv UMU_RUNTIME_UPDATE 0
     --clearenv
-    --unsetenv DBUS_SESSION_BUS_ADDRESS
-    --unsetenv SSH_AUTH_SOCK
-    --unsetenv GPG_AGENT_INFO
-    --unsetenv NIRI_SOCKET
-    --unsetenv LUTRIS_SANDBOX_LIBRARY_ROOT
-    --unsetenv LUTRIS_SANDBOX_STATE_ROOT
-    --unsetenv LUTRIS_SANDBOX_NETWORK
     --chdir "$current_dir"
   )
 
