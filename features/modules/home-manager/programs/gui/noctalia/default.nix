@@ -36,7 +36,7 @@ in
         accordion = false
         accordion_direction = "end"
         enabled = true
-        fill = "surface_variant"
+        fill = "surface_container"
         id = "g1"
         members = [ "cpu", "temp", "ram" ]
         opacity = 1.0
@@ -185,7 +185,7 @@ in
         type = "login_box"
 
             [lockscreen_widgets.widget."lockscreen-login-box@eDP-1".settings]
-            background_color = "surface_variant"
+            background_color = "surface_container"
             background_opacity = 0.88
             background_radius = 12.0
             center_password_text = false
@@ -355,7 +355,7 @@ in
     hide_passive = false
 
     [widget.workspaces]
-    empty_color = "outline"
+    empty_color = "outline_variant"
     focused_color = "secondary"
     labels_only_when_occupied = true
     occupied_color = "primary"
