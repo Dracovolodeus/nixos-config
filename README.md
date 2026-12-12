@@ -70,18 +70,17 @@ cp /etc/nixos/hardware-configuration.nix hardware.nix
 nano configuration.nix
 ```
 
-6. **Copy one of the users configuration to set up your own:**
+6. **Set up your user account and Home Manager configuration:** Replace `draco` in `users.users.draco` with your username and update the description. If your username is `draco`, skip the copy.
 ```bash
+nano modules/system/users/default.nix
 cd /nixos-config/features/users
-cp -r draco $USER
-cd $USER
+cp -r draco "$USER"
+cd "$USER"
 ```
 
-7. **Edit home-manager and wallpapers if necessary:**
+7. **Customize Home Manager and your wallpapers if necessary:**
 * ```bash
-  # For home-manager
-  cd home-manager
-  nano home.nix
+  nano home-manager/home.nix
   ```
 
 * ```bash
@@ -128,7 +127,7 @@ cd $USER
   cd /nixos-config
   git add -A
   sudo nixos-rebuild switch --flake ./#my-host
-  home-manager switch --flake ./#<username>
+  home-manager switch --flake "./#$USER"
 ```
 
 ## 📘 Note
