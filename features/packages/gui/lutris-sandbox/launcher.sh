@@ -312,7 +312,9 @@ run_sandbox() {
     --symlink /usr/lib32 /lib32
     --symlink /usr/lib64 /lib64
     --symlink /usr/libexec /libexec
-    --ro-bind /nix /nix
+    # Lutris already runs in an FHS environment. Keep its store mounts, but
+    # leave /nix/var (including the host Nix daemon socket) outside the game.
+    --ro-bind /nix/store /nix/store
     --ro-bind /etc /etc
     --ro-bind-try /.host-etc /.host-etc
     --ro-bind /sys /sys
