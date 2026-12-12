@@ -17,7 +17,17 @@ Usage:
   lutris-sandbox reset <game-root-or-prefix>
 
 The launch form is intended for Lutris's Command prefix setting.
+Per-game environment variables (0 = deny, 1 = allow):
+  LUTRIS_SANDBOX_NETWORK  Share the host network (default: 0)
 EOF
+}
+
+validate_permission() {
+  local name="$1"
+  case "${!name}" in
+    0|1) ;;
+    *) die "$name must be 0 or 1" ;;
+  esac
 }
 
 is_within() {
@@ -299,6 +309,9 @@ run_sandbox() {
   [[ -n "${HOME:-}" && "$HOME" == /* ]] || die "HOME must be an absolute path"
   [[ -n "${XDG_RUNTIME_DIR:-}" ]] || die "XDG_RUNTIME_DIR is required"
 
+  : "${LUTRIS_SANDBOX_NETWORK=0}"
+  validate_permission LUTRIS_SANDBOX_NETWORK
+
   resolve_paths "$WINEPREFIX"
   host_home="$(canonical_dir "$HOME" "HOME")"
   host_runtime_dir="$(canonical_dir "$XDG_RUNTIME_DIR" "XDG_RUNTIME_DIR")"
@@ -372,11 +385,9 @@ run_sandbox() {
     --setenv UMU_RUNTIME_UPDATE 0
   )
 
-  case "${LUTRIS_SANDBOX_NETWORK:-0}" in
-    ""|0) sandbox_args+=(--unshare-net) ;;
-    1) ;;
-    *) die "LUTRIS_SANDBOX_NETWORK must be 0 or 1" ;;
-  esac
+  if [[ "$LUTRIS_SANDBOX_NETWORK" == 0 ]]; then
+    sandbox_args+=(--unshare-net)
+  fi
 
   add_runtime_config
   add_read_only_dir_if_present /run/current-system/sw
