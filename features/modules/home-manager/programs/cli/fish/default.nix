@@ -10,10 +10,6 @@ let
   gitExe = lib.getExe pkgs.git;
 in
 {
-  home.sessionVariables = {
-    SHELL = "fish";
-  };
-
   programs.fish = {
     enable = true;
 
