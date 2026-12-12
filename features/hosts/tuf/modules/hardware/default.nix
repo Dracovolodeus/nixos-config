@@ -1,9 +1,8 @@
 {
 
   hardware = {
-    enableAllFirmware = true;
+    enableRedistributableFirmware = true;
     # enableAllHardware = true;
-    # enableRedistributableFirmware = true;
     firmwareCompression = "zstd";
   };
 
