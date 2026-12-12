@@ -308,14 +308,5 @@ in
           match app-id="mpv"
           open-floating true
         }
-
-        window-rule {
-          match app-id="org.pulseaudio.pavucontrol"
-          open-floating true
-          default-column-width {fixed 650; }
-          default-window-height { fixed 500; }
-          default-floating-position x=0 y=0 relative-to="top"
-          match is-focused=true
-        }
       '';
 }
