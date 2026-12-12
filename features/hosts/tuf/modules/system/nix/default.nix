@@ -25,10 +25,7 @@
         "nix-command"
       ];
       allowed-users = [ "*" ];
-      trusted-users = [
-        "root"
-        "@wheel"
-      ];
+      trusted-users = [ "@wheel" ];
     };
 
     gc = {
