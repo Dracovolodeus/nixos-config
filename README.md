@@ -27,7 +27,6 @@
 - **🏡 Home Manager Integration: lots of stuff configured.**
 - **🎨 Catppuccin Mocha Theme: A warm blend of rich dark and soft pastels.**
 - **🔳 All hotkeys are honed for maximum productivity.**
-- **👻 A very lightweight system that consumes less than 600mb of memory.**
 
 <!-- HOTKEYS -->
 ## 🔥🔑 Hotkeys
