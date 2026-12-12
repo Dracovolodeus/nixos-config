@@ -19,6 +19,7 @@ Usage:
 The launch form is intended for Lutris's Command prefix setting.
 Per-game environment variables (0 = deny, 1 = allow):
   LUTRIS_SANDBOX_NETWORK  Share the host network (default: 0)
+  LUTRIS_SANDBOX_AUDIO    Share PipeWire and PulseAudio sockets (default: 1)
 EOF
 }
 
@@ -184,7 +185,6 @@ copy_runtime_environment() {
     LD_LIBRARY_PATH \
     LD_PRELOAD \
     DRI_PRIME \
-    PULSE_LATENCY_MSEC \
     STORE \
     GAMEID \
     LUTRIS_GAME_UUID; do
@@ -218,6 +218,7 @@ add_device_if_present() {
 add_audio_sockets() {
   local pipewire_socket pulse_socket
 
+  copy_environment_if_set PULSE_LATENCY_MSEC
   pipewire_socket="${PIPEWIRE_REMOTE:-pipewire-0}"
   require_socket_name "$pipewire_socket" "PIPEWIRE_REMOTE"
 
@@ -310,7 +311,9 @@ run_sandbox() {
   [[ -n "${XDG_RUNTIME_DIR:-}" ]] || die "XDG_RUNTIME_DIR is required"
 
   : "${LUTRIS_SANDBOX_NETWORK=0}"
+  : "${LUTRIS_SANDBOX_AUDIO=1}"
   validate_permission LUTRIS_SANDBOX_NETWORK
+  validate_permission LUTRIS_SANDBOX_AUDIO
 
   resolve_paths "$WINEPREFIX"
   host_home="$(canonical_dir "$HOME" "HOME")"
@@ -408,7 +411,9 @@ run_sandbox() {
   done
 
   add_display_socket
-  add_audio_sockets
+  if [[ "$LUTRIS_SANDBOX_AUDIO" == 1 ]]; then
+    add_audio_sockets
+  fi
 
   exec bwrap "${sandbox_args[@]}" -- "$@"
 }
