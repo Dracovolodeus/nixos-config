@@ -93,34 +93,24 @@ cd "$USER"
   # Remove a wallpaper
   rm "<wallpaper>"
   ```
-8. **Edit the `flake.nix` file:**
+8. **Edit `/nixos-config/flake.nix`:** Use your hostname and username as the keys instead of `tuf` and `draco`. Keep the state versions of your existing installations.
 ```diff
-      hosts = [
---      {
---        # Asus Tuf A15
---        hostName = "tuf";
---        stateVersion = "25.11";
---        system = "x86_64-linux";
---      }
-++      {
-++        hostName = "<your_host_name>";
-++        stateVersion = "<your_state_version>";
-++        system = "<your_system>";
-++      }
-      ];
+  hosts = {
+-   # Asus Tuf A15
+-   tuf = {
++   my-host = {
+      stateVersion = "25.11";
+      system = "x86_64-linux";
+    };
+  };
 
-      users = [
---      {
---        userName = "draco";
---        homeStateVersion = "25.11";
---        system = "x86_64-linux";
---      }
-++      {
-++        userName = "<your_username>";
-++        homeStateVersion = "<your_home_manager_state_version>";
-++        system = "<your_system>";
-++      }
-      ];
+  users = {
+-   draco = {
++   "<your_username>" = {
+      homeStateVersion = "25.11";
+      system = "x86_64-linux";
+    };
+  };
 ```
 9. **Rebuilding:**
 ```bash
