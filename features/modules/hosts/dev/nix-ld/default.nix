@@ -1,31 +1,46 @@
 { pkgs, ... }: {
   programs.nix-ld.enable = true;
   programs.nix-ld.libraries = with pkgs; [
-    libpciaccess
+    # System and runtime
     glibc
-    krb5
-    wayland
-    brotli
     dbus.lib
     glib
-    libpulseaudio
-    libssh2
     libffi
+    cups
+
+    # Networking and security
+    krb5
+    libssh2
+    libxcrypt
+    libsecret
+    nspr
+    nss
+
+    # Compression and data formats
+    brotli
+    libyaml
+    expat
+
+    # Mathematics
     gmp
-    libGL
-    freetype
     mpfr
     libmpc
+
+    # Databases
     postgresql
     mariadb-connector-c
     sqlite
-    libyaml
-    expat
-    libxcrypt
-    nspr
-    nss
-    cups
-    atk
+
+    # Graphics and Wayland
+    libpciaccess
+    libGL
+    libgbm
+    libepoxy
+    wayland
+    libxkbcommon
+
+    # X11
+    libx11
     libxdamage
     libxext
     libxau
@@ -33,31 +48,37 @@
     libxtst
     libxcomposite
     libxrandr
-    libgbm
     libxcb
-    libxkbcommon
     libxfixes
-    libx11
+    libxrender
+    libxcursor
+    libxi
+    libxinerama
+    libxxf86vm
+
+    # GTK and accessibility
+    gtk3
+    gdk-pixbuf
+    atk
     cairo
+
+    # Fonts and text rendering
+    fontconfig
+    freetype
     pango
     harfbuzz
 
+    # Audio
     alsa-lib
+    libpulseaudio
+
+    # SDL
     SDL2
     SDL2_mixer
     SDL2_image
     SDL2_ttf
-    gtk3
-    libxrender
-    libxcursor
-    libxi
-    gdk-pixbuf
-    libsecret
-    libepoxy
-    fontconfig
-    libxinerama
-    libxxf86vm
 
+    # Development
     pkg-config
   ];
 }
