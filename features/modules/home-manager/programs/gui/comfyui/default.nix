@@ -1,6 +1,6 @@
 { pkgs, ... }: {
   home.packages = [
-    (pkgs.comfyui.override {
+    (pkgs.pkgsCuda.comfyui.override {
       extraPackages = ps: [
         ps.gguf
         ps.protobuf

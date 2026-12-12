@@ -14,10 +14,7 @@
 
   internal.themePath = hmModules.themes.catppuccin.mocha;
 
-  nixpkgs.config = {
-    allowUnfree = true;
-    cudaSupport = true;
-  };
+  nixpkgs.config.allowUnfree = true;
 
   programs.lutrisSandbox.enable = true;
 
