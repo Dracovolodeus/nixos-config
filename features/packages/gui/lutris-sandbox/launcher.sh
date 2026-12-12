@@ -122,6 +122,22 @@ add_read_only_dir_if_present() {
   sandbox_args+=(--ro-bind "$source" "$source")
 }
 
+add_runtime_config() {
+  local path
+
+  # Resolve the Lutris FHS links to /.host-etc on the source side. Keep the
+  # FHS linker cache for pressure-vessel, without exposing either full /etc.
+  for path in \
+    /etc/ld.so.{cache,conf} /etc/{passwd,group,nsswitch.conf,os-release} \
+    /etc/{hosts,resolv.conf,localtime,zoneinfo,machine-id} \
+    /etc/ssl/certs/{ca-bundle,ca-certificates}.crt \
+    /etc/{fonts,X11/xkb,xkeyboard-config-2,vulkan,egl/egl_external_platform.d} \
+    /etc/{asound.conf,alsa,static/alsa}; do
+    sandbox_args+=(--ro-bind-try "$path" "$path")
+  done
+  sandbox_args+=(--symlink /proc/mounts /etc/mtab)
+}
+
 copy_environment_if_set() {
   local name="$1"
 
@@ -315,8 +331,6 @@ run_sandbox() {
     # Lutris already runs in an FHS environment. Keep its store mounts, but
     # leave /nix/var (including the host Nix daemon socket) outside the game.
     --ro-bind /nix/store /nix/store
-    --ro-bind /etc /etc
-    --ro-bind-try /.host-etc /.host-etc
     --ro-bind /sys /sys
 
     --proc /proc
@@ -375,6 +389,7 @@ run_sandbox() {
     *) die "LUTRIS_SANDBOX_NETWORK must be 0 or 1" ;;
   esac
 
+  add_runtime_config
   add_read_only_dir_if_present /run/current-system/sw
   add_read_only_dir_if_present /run/opengl-driver
   add_read_only_dir_if_present /run/opengl-driver-32
