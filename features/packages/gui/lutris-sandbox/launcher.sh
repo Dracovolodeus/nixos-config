@@ -20,6 +20,7 @@ The launch form is intended for Lutris's Command prefix setting.
 Per-game environment variables (0 = deny, 1 = allow):
   LUTRIS_SANDBOX_NETWORK  Share the host network (default: 0)
   LUTRIS_SANDBOX_AUDIO    Share PipeWire and PulseAudio sockets (default: 1)
+  LUTRIS_SANDBOX_INPUT    Expose game controllers connected at launch (default: 0)
 EOF
 }
 
@@ -215,6 +216,19 @@ add_device_if_present() {
   sandbox_args+=(--dev-bind "$source" "$source")
 }
 
+add_game_controllers() {
+  local device properties
+
+  # Never share /dev/input wholesale. Skip ambiguous or unclassified nodes.
+  for device in /dev/input/event[0-9]* /dev/input/js[0-9]*; do
+    [[ -c "$device" && -r "$device" ]] || continue
+    properties="$(udevadm info --query=property --name="$device" \
+      --property=ID_INPUT_JOYSTICK,ID_INPUT_KEYBOARD,ID_INPUT_MOUSE,ID_INPUT_TOUCHPAD,ID_INPUT_TOUCHSCREEN)" || continue
+    [[ "$properties" == ID_INPUT_JOYSTICK=1 ]] || continue
+    sandbox_args+=(--dev-bind "$device" "$device")
+  done
+}
+
 add_audio_sockets() {
   local pipewire_socket pulse_socket
 
@@ -312,8 +326,10 @@ run_sandbox() {
 
   : "${LUTRIS_SANDBOX_NETWORK=0}"
   : "${LUTRIS_SANDBOX_AUDIO=1}"
+  : "${LUTRIS_SANDBOX_INPUT=0}"
   validate_permission LUTRIS_SANDBOX_NETWORK
   validate_permission LUTRIS_SANDBOX_AUDIO
+  validate_permission LUTRIS_SANDBOX_INPUT
 
   resolve_paths "$WINEPREFIX"
   host_home="$(canonical_dir "$HOME" "HOME")"
@@ -413,6 +429,9 @@ run_sandbox() {
   add_display_socket
   if [[ "$LUTRIS_SANDBOX_AUDIO" == 1 ]]; then
     add_audio_sockets
+  fi
+  if [[ "$LUTRIS_SANDBOX_INPUT" == 1 ]]; then
+    add_game_controllers
   fi
 
   exec bwrap "${sandbox_args[@]}" -- "$@"

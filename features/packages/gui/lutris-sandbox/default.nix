@@ -4,6 +4,7 @@
 
   bubblewrap,
   coreutils,
+  systemd,
   util-linux,
 }:
 writeShellApplication {
@@ -11,6 +12,7 @@ writeShellApplication {
   runtimeInputs = [
     bubblewrap
     coreutils
+    systemd
     util-linux
   ];
   text = builtins.readFile ./launcher.sh;
