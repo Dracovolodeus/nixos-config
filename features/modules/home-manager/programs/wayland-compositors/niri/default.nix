@@ -211,7 +211,7 @@ in
           Mod+Shift+7 { move-column-to-workspace 7; }
           Mod+Shift+8 { move-column-to-workspace 8; }
           Mod+Shift+9 { move-column-to-workspace 9; }
-          Mod+Shift+0 { move-column-to-workspace 0; }
+          Mod+Shift+0 { move-column-to-workspace 10; }
 
           XF86AudioRaiseVolume allow-when-locked=true repeat=false { spawn "${wpctlExe}" "set-volume" "@DEFAULT_AUDIO_SINK@" "0.05+" "-l" "1.0"; }
           XF86AudioLowerVolume allow-when-locked=true repeat=false { spawn "${wpctlExe}" "set-volume" "@DEFAULT_AUDIO_SINK@" "0.05-"; }
